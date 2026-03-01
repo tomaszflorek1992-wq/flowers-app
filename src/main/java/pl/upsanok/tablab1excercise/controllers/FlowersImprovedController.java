@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import pl.upsanok.tablab1excercise.controllers.dto.Flower;
+import pl.upsanok.tablab1excercise.services.FlowersService;
 
 @RestController()
 @CrossOrigin(origins = {"http://localhost:3000", "https://tab-front-production.up.railway.app"})
@@ -34,7 +35,7 @@ public class FlowersImprovedController {
       @RequestBody Flower flower
   ) {
     boolean result = flowersService.saveFavouriteFlowerFor(userName, flower.name());
-    return ResponseEntity.ok(Flower.builder().name("testowa").build());
+    return ResponseEntity.ok(flower);
   }
 }
 
