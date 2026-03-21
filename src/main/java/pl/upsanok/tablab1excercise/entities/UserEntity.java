@@ -17,6 +17,6 @@ public class UserEntity {
     @Column(name = "id")
     private int id;
 
-    @Column(name = "name") // Punkt 6.e
+    @Column(name = "name")
     private String name;
 }

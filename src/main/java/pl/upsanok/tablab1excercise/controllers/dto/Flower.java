@@ -2,8 +2,9 @@ package pl.upsanok.tablab1excercise.controllers.dto;
 
 import lombok.Builder;
 
-@Builder
 public record Flower(
-    String name
+        Integer id,
+        String name
 ) {
+    @Builder public Flower {}
 }

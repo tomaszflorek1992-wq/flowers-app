@@ -21,6 +21,7 @@ public class FlowersService {
     public List<Flower> getAllFlowers() {
         return flowersRepository.findAll().stream()
                 .map(f -> Flower.builder()
+                        .id(f.getId()) // <-- Dodane ID
                         .name(f.getFlowerName())
                         .build())
                 .toList();
@@ -33,7 +34,10 @@ public class FlowersService {
                 .map(user -> flowersRepository.findAll().stream()
                         .filter(f -> f.getUserId() != null && f.getUserId().equals(user.getId()))
                         .findFirst()
-                        .map(f -> Flower.builder().name(f.getFlowerName()).build())
+                        .map(f -> Flower.builder()
+                                .id(f.getId()) // <-- Tutaj kluczowa zmiana
+                                .name(f.getFlowerName())
+                                .build())
                         .orElse(Flower.builder().build()))
                 .orElse(Flower.builder().build());
     }
@@ -45,7 +49,6 @@ public class FlowersService {
                 .orElseGet(() -> {
                     UserEntity newUser = new UserEntity();
                     newUser.setName(userName);
-                    //newUser.setId((int) (System.currentTimeMillis() % 100000));
                     return userRepository.save(newUser);
                 });
 
