@@ -20,6 +20,6 @@ public class FlowerEntity {
     @Column(name = "flower_name")
     private String flowerName;
 
-    @Column(name = "user_id")
-    private Integer userId;
+   // @Column(name = "user_id")
+//private Integer userId;
 }
